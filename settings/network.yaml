@@ -1,0 +1,15 @@
+network:
+  max_parents: 2
+  jeffreys_alpha: 0.5
+  scenario_min_count: 5
+  scenario_two_b_sensitivity: true
+  scenario_mc_draws: 20000
+  bootstrap_replicates: 100
+  bootstrap_seed: 42042
+  bootstrap_parallel: true
+clustering_selection:
+  random_state: 42
+  show_progress: true
+parallel:
+  n_workers: 1
+  backend: loky

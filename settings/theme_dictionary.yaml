@@ -1,0 +1,19 @@
+data:
+  source_run: inputs/matrix
+output_dir: output/theme_dictionary
+model:
+  max_theme_length: 4
+  min_observed_count: 20
+  overlap_values:
+  - 3
+  - 1
+  initial_scales:
+  - 0.25
+  - 0.5
+  - 1.0
+  em_tolerance: 1.0e-08
+  em_max_iterations: 1000
+  max_groups_per_component: 1000000
+  max_total_groups: 8000000
+parallel:
+  workers: 1

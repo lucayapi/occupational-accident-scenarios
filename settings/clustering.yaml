@@ -1,0 +1,57 @@
+data:
+  accident_id_col: accident_id
+  fact_id_col: fact_id
+  unit_id_col: fact_id
+  text_col: sentence
+  role_col: pred_label
+  valid_col: pred_ok
+  embedding_id_col: fact_id
+  embedding_text_col: sentence
+  require_text_alignment: true
+  embedding_dimensions_prefix: dim_
+  normalize_embeddings: true
+  fail_on_unmatched_units: true
+screening:
+  show_progress: true
+  umap:
+    enabled: true
+    n_neighbors:
+    - 10
+    - 20
+    - 40
+    - 80
+    n_components:
+    - 5
+    - 10
+    - 15
+    min_dist:
+    - 0.0
+    metric: cosine
+    low_memory: true
+    n_jobs: 1
+  hdbscan:
+    min_cluster_size:
+    - 15
+    - 25
+    - 50
+    min_samples:
+    - 5
+    - 10
+    cluster_selection_method:
+    - leaf
+    metric: euclidean
+    algorithm: best
+    prediction_data: true
+clustering_selection:
+  random_state: 42
+  resampling_fraction: 0.8
+  n_resampling: 10
+  dbcv_sample_size: 12000
+  selection_metric: pareto_normalized_tchebycheff
+  show_progress: true
+  seed_sensitivity:
+    enabled: false
+    seeds: []
+parallel:
+  n_workers: 1
+  backend: loky
